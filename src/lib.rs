@@ -104,7 +104,7 @@
 //! [RejectFloatPolicy]: https://docs.rs/serde-hashkey/latest/serde_hashkey/struct.RejectFloatPolicy.html
 //! [OrderedFloat]: https://docs.rs/serde-hashkey/latest/serde_hashkey/struct.OrderedFloat.html
 //! [to_key_with_ordered_float]: https://docs.rs/serde-hashkey/latest/serde_hashkey/fn.to_key_with_ordered_float.html
-//! [`ordered-float` crate]: https://docs.rs/ordered-float/2/ordered_float/
+//! [`ordered-float` crate]: https://docs.rs/ordered-float/5/ordered_float/
 
 #![deny(missing_docs)]
 #![cfg_attr(docsrs, feature(doc_cfg))]

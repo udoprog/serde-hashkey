@@ -103,6 +103,8 @@ where
     Map(Box<[(Key<F>, Key<F>)]>),
 }
 
+// A derive would implement `Default` for every `Key<F>`, not only the default policy.
+#[allow(clippy::derivable_impls)]
 impl Default for Key {
     fn default() -> Self {
         Self::Unit

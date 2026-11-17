@@ -1,8 +1,7 @@
 use crate::error::Error;
 use crate::float::{FloatPolicy, FloatRepr};
 use crate::key::Key;
-use num_traits02 as nt02;
-use ordered_float3 as of3;
+use ordered_float5 as of5;
 use serde::{de, ser};
 use std::cmp;
 use std::fmt;
@@ -60,43 +59,37 @@ where
     }
 }
 
-impl<T> PartialEq for OrderedFloat<T>
-where
-    T: nt02::Float,
-{
-    fn eq(&self, other: &Self) -> bool {
-        of3::OrderedFloat(self.0) == of3::OrderedFloat(other.0)
-    }
+macro_rules! impl_total_order {
+    ($($ty:ty),*) => {$(
+        impl PartialEq for OrderedFloat<$ty> {
+            fn eq(&self, other: &Self) -> bool {
+                of5::OrderedFloat(self.0) == of5::OrderedFloat(other.0)
+            }
+        }
+
+        impl Eq for OrderedFloat<$ty> {}
+
+        impl PartialOrd for OrderedFloat<$ty> {
+            fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
+                Some(self.cmp(other))
+            }
+        }
+
+        impl cmp::Ord for OrderedFloat<$ty> {
+            fn cmp(&self, other: &Self) -> cmp::Ordering {
+                of5::OrderedFloat(self.0).cmp(&of5::OrderedFloat(other.0))
+            }
+        }
+
+        impl hash::Hash for OrderedFloat<$ty> {
+            fn hash<H: hash::Hasher>(&self, state: &mut H) {
+                of5::OrderedFloat(self.0).hash(state)
+            }
+        }
+    )*};
 }
 
-impl<T> Eq for OrderedFloat<T> where T: nt02::Float {}
-
-impl<T> PartialOrd for OrderedFloat<T>
-where
-    T: nt02::Float,
-{
-    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-impl<T> cmp::Ord for OrderedFloat<T>
-where
-    T: nt02::Float,
-{
-    fn cmp(&self, other: &Self) -> cmp::Ordering {
-        of3::OrderedFloat(self.0).cmp(&of3::OrderedFloat(other.0))
-    }
-}
-
-impl<T> hash::Hash for OrderedFloat<T>
-where
-    T: nt02::Float,
-{
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        of3::OrderedFloat(self.0).hash(state)
-    }
-}
+impl_total_order!(f32, f64);
 
 /// A float serialization policy which delegates decisions to the
 /// `ordered-float` crate. This policy is used by the
@@ -117,8 +110,8 @@ impl FloatPolicy for OrderedFloatPolicy {
 /// [`ordered-float` crate].
 ///
 /// [`OrderedFloat` type]:
-///     https://docs.rs/ordered-float/2/ordered_float/struct.OrderedFloat.html
-/// [`ordered-float` crate]: https://docs.rs/ordered-float/2/ordered_float/
+///     https://docs.rs/ordered-float/5/ordered_float/struct.OrderedFloat.html
+/// [`ordered-float` crate]: https://docs.rs/ordered-float/5/ordered_float/
 ///
 /// # Examples
 ///
