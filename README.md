@@ -23,7 +23,7 @@ Add the following to your Cargo.toml:
 
 ```toml
 [dependencies]
-serde-hashkey = "0.4.6"
+serde-hashkey = "0.5.0"
 ```
 
 <br>
