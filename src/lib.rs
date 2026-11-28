@@ -99,7 +99,7 @@
 //! ```
 //!
 //! [totally ordered nor hashable]: https://internals.rust-lang.org/t/f32-f64-should-implement-hash/5436
-//! [`ordered-float` crate]: https://docs.rs/ordered-float/5/ordered_float/
+//! [`ordered-float` crate]: ordered_float5
 
 #![deny(missing_docs)]
 #![cfg_attr(docsrs, feature(doc_cfg))]

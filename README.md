@@ -106,4 +106,4 @@ println!(
 [to_key]: https://docs.rs/serde-hashkey/latest/serde_hashkey/fn.to_key.html
 [to_key_with_ordered_float]: https://docs.rs/serde-hashkey/latest/serde_hashkey/fn.to_key_with_ordered_float.html
 [totally ordered nor hashable]: https://internals.rust-lang.org/t/f32-f64-should-implement-hash/5436
-[`ordered-float` crate]: https://docs.rs/ordered-float/5/ordered_float/
+[`ordered-float` crate]: https://docs.rs/ordered-float/latest/ordered_float/index.html
