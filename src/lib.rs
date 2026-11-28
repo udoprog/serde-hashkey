@@ -20,7 +20,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! serde-hashkey = "0.5.0"
+//! serde-hashkey = "0.5.1"
 //! ```
 //!
 //! <br>
