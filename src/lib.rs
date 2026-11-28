@@ -99,11 +99,6 @@
 //! ```
 //!
 //! [totally ordered nor hashable]: https://internals.rust-lang.org/t/f32-f64-should-implement-hash/5436
-//! [Key]: https://docs.rs/serde-hashkey/latest/serde_hashkey/enum.Key.html
-//! [to_key]: https://docs.rs/serde-hashkey/latest/serde_hashkey/fn.to_key.html
-//! [RejectFloatPolicy]: https://docs.rs/serde-hashkey/latest/serde_hashkey/struct.RejectFloatPolicy.html
-//! [OrderedFloat]: https://docs.rs/serde-hashkey/latest/serde_hashkey/struct.OrderedFloat.html
-//! [to_key_with_ordered_float]: https://docs.rs/serde-hashkey/latest/serde_hashkey/fn.to_key_with_ordered_float.html
 //! [`ordered-float` crate]: https://docs.rs/ordered-float/5/ordered_float/
 
 #![deny(missing_docs)]
