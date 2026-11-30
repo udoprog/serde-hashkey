@@ -13,12 +13,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  msrv:
+  build:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-    - uses: dtolnay/rust-toolchain@1.63
+    - uses: dtolnay/rust-toolchain@stable
     - run: cargo build --workspace --lib
+    - run: cargo build --workspace --lib --no-default-features
+    - run: cargo build --workspace --lib --all-features
 
   test:
     runs-on: ubuntu-latest
@@ -45,3 +47,12 @@ jobs:
       with:
         components: rustfmt
     - run: cargo fmt --check --all
+
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: dtolnay/rust-toolchain@1.63
+    - run: cargo build --workspace --lib
+    - run: cargo build --workspace --lib --no-default-features
+    - run: cargo build --workspace --lib --all-features
